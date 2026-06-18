@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>Nirami - Artesanías Colombianas</display-name>
+    <description>Ecommerce de artesanías hecho a mano - Java JSP Tomcat</description>
+
+    <!-- ── Página de bienvenida ──────────────────────── -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ── Manejo de errores ─────────────────────────── -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/comun/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/jsp/comun/403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/comun/error.jsp</location>
+    </error-page>
+
+    <!-- ── Sesión: 30 minutos ────────────────────────── -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+    <!-- ── Filtro UTF-8 ──────────────────────────────── -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>controlador.filtros.EncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ── Filtro de autenticación ───────────────────── -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>controlador.filtros.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/vendedor/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/cliente/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ── Parámetro: carpeta de uploads ─────────────── -->
+    <context-param>
+        <param-name>uploads.dir</param-name>
+        <param-value>/uploads</param-value>
+    </context-param>
+
+    <!-- ── Proteger JSPs directos ────────────────────── -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>JSP directo bloqueado</web-resource-name>
+            <url-pattern>/jsp/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint/>
+    </security-constraint>
+
+</web-app>
